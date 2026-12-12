@@ -16,7 +16,7 @@ Python, Ollama (gemma3:4b, nomic-embed-text), FastAPI, HTML, CSS, JavaScript
 ## Run it
 1. Install Ollama, then run `ollama pull gemma3:4b` and `ollama pull nomic-embed-text`
 2. Run `python -m pip install ollama fastapi uvicorn`
-3. Run `python -m uvicorn lesson10:app --reload`
+3. Run `python -m uvicorn app:app --reload`
 4. Open http://127.0.0.1:8000/app
 
 ## What I learned
