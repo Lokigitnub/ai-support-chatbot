@@ -1,58 +1,25 @@
 # AI Customer Support Chatbot
 
-A RAG-powered support bot. It answers customer questions using only your own documents, and shows which chunks it used.
+A support chatbot that answers customer questions from a FAQ file. It runs fully on my laptop using Ollama.
 
-**Stack:** Python, FastAPI, ChromaDB (vector search), Ollama (free, local) or Claude API.
+![Chat page](screenshot.png)
 
 ## How it works
+1. Every line of `faq.txt` is turned into an embedding (nomic-embed-text).
+2. The customer's question is embedded too, and the 2 most similar FAQ lines are found (RAG).
+3. Those lines go to a local LLM (gemma3:4b), which answers only from them.
+4. If the FAQ doesn't cover the question, the bot says: Please contact our support team.
 
-```
-docs (data/*.md) -> chunk -> embed -> Chroma
-question -> retrieve top 3 chunks -> LLM answers from them -> reply + sources
-```
+## Tech stack
+Python, Ollama (gemma3:4b, nomic-embed-text), FastAPI, HTML, CSS, JavaScript
 
-## Setup
+## Run it
+1. Install Ollama, then run `ollama pull gemma3:4b` and `ollama pull nomic-embed-text`
+2. Run `python -m pip install ollama fastapi uvicorn`
+3. Run `python -m uvicorn lesson10:app --reload`
+4. Open http://127.0.0.1:8000/app
 
-```bash
-python -m venv venv
-venv\Scripts\activate          # Mac/Linux: source venv/bin/activate
-pip install -r requirements.txt
-copy .env.example .env         # Mac/Linux: cp .env.example .env
-```
+## What I learned
+Embeddings and RAG, prompt engineering (few-shot examples), building an API with FastAPI, Git and GitHub.
 
-**Option A: Ollama (free, no key)**
-1. Install Ollama from https://ollama.com
-2. Run `ollama pull llama3.2`
-
-**Option B: Claude API**
-Set `LLM_PROVIDER=claude` and `ANTHROPIC_API_KEY=...` in `.env`.
-
-## Run
-
-```bash
-python -m app.ingest
-uvicorn app.main:app --reload
-```
-
-Open http://127.0.0.1:8000/docs, try `POST /chat` with:
-
-```json
-{"messages": [{"role": "user", "content": "Can I return a sale item?"}]}
-```
-
-## Project structure
-
-```
-app/ingest.py   load docs, chunk, store embeddings
-app/rag.py      retrieve + build the grounded prompt
-app/llm.py      Ollama / Claude switch
-app/main.py     FastAPI /chat endpoint
-data/faq.md     your knowledge base (add more .md files)
-```
-
-## Roadmap
-- [ ] Web chat UI with streaming
-- [ ] Chat memory
-- [ ] Human handoff + logging
-- [ ] Answer quality evaluation
-- [ ] Deploy
+Built by Loki
