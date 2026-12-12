@@ -2,7 +2,7 @@
 
 A support chatbot that answers customer questions from a FAQ file. It runs fully on my laptop using Ollama.
 
-![Chat page](screenshot.png)
+![Chat page](c:\Users\Lenovo\Pictures\Screenshots\Screenshot.png)
 
 ## How it works
 1. Every line of `faq.txt` is turned into an embedding (nomic-embed-text).
