@@ -59,3 +59,11 @@ Rules:
         options={"temperature": 0},
     )
     return {"answer": response["message"]["content"], "facts_used": facts}
+
+
+from fastapi.responses import FileResponse
+
+
+@app.get("/app")
+def chat_page():
+    return FileResponse("index.html")
